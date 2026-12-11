@@ -2,7 +2,6 @@
 
 let
   codex = pkgs.callPackage ./codex.nix { };
-  aspell = pkgs.aspellWithDicts (dicts: [ dicts.en ]);
 in
 {
   # Home Manager needs a bit of information about you and the paths it should
@@ -67,21 +66,12 @@ in
 
   programs.atuin.enable = true;
 
-  home.sessionVariables = {
-    # EDITOR = "emacs";
-  };
-
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
   programs.git-credential-oauth = {
     enable = true;
   };
 
-  home.file.".emacs.d/init.el".text = ''
-    (setq my/aspell-program "${aspell}/bin/aspell"
-          codex-ide-cli-path "${codex}/bin/codex")
-  '' + builtins.readFile ./init.el;
-  home.file.".emacs.d/early-init.el".source = ./early-init.el;
   home.file.".local/bin/codex".source = "${codex}/bin/codex";
   home.file.".ssh/nix-config".text = builtins.readFile ./sshconfig;
 

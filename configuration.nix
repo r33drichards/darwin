@@ -76,10 +76,8 @@ in
     # # Adds the 'hello' command to your environment. It prints a friendly
     # # "Hello, world!" when run.
     cmake
-    glibtool
     # pkgs.vscode
     pkgs.git
-    pkgs.emacs
     # ssh
     pkgs.openssh
     pkgs.nix-direnv
@@ -100,9 +98,6 @@ in
     assumeAWSRole
     kubectl
     kubernetes-helm
-    # Spell checker for Emacs flyspell
-    aspell
-    aspellDicts.en
     # SSH tunnel auto-reconnect
     autossh
     uv

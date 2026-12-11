@@ -8,7 +8,6 @@ This repository contains a nix-darwin configuration for managing a macOS system 
 
 - **System configuration** (`configuration.nix`): MacOS system-level packages and services
 - **Home Manager configuration** (`home.nix`): User-level packages and dotfiles
-- **Emacs server application** (defined in `flake.nix`): Web-based Emacs accessible via gotty
 - **Custom utilities**: AWS role assumption tool and shell scripts
 
 ## Essential Commands
@@ -29,19 +28,6 @@ sudo nix --extra-experimental-features 'nix-command flakes' run nix-darwin -- sw
 nix run nix-darwin -- switch --refresh --flake github:r33drichards/darwin
 ```
 
-### Building Emacs Server
-
-```bash
-# Build the emacs-server package
-nix build .#emacs-server
-
-# Build Docker image
-nix build .#dockerImage
-
-# Run emacs-server directly
-nix run .#emacs-server
-```
-
 ### Development
 
 ```bash
@@ -58,17 +44,13 @@ nixpkgs-fmt <file.nix>
 
 ### Flake Structure
 
-The `flake.nix` serves dual purposes:
-
-1. **System configurations** via `darwinConfigurations` - defines the nix-darwin system for the `rws-MacBook-Air` host
-2. **Application packages** via `packages` - builds the emacs-server application and Docker image using `flake-utils.lib.eachDefaultSystem`
+The flake defines the nix-darwin system for `rws-MacBook-Air` in `darwinConfigurations` and a Go development shell in `devShells`.
 
 ### Key Files
 
-- **flake.nix**: Orchestrates system and application outputs. The emacs-server package uses `writeShellApplication` to wrap gotty + emacs daemon
+- `flake.nix` defines the system and development shell outputs.
 - **configuration.nix**: System-level configuration including nix-darwin settings, Linux builder VM setup for cross-platform builds, and system packages
-- **home.nix**: User configuration managed by home-manager. Links init.el and sshconfig into the home directory
-- **init.el**: Complete Emacs configuration (symlinked to ~/.emacs.d/init.el)
+- `home.nix` configures user packages and links Codex and the SSH configuration into the home directory.
 - **assume-aws-role.nix**: Defines the `aar` command-line tool for assuming AWS roles
 
 ### Linux Builder
@@ -92,6 +74,5 @@ Custom packages are built using `writeShellApplication` (e.g., `assume-aws-role.
 ## Special Considerations
 
 - Flake experimental features are enabled system-wide
-- Linux builder is required for building Docker images on macOS
 - Home Manager links files using `home.file.<name>.text = builtins.readFile ./path`
 - System requires macOS (aarch64-darwin architecture)
